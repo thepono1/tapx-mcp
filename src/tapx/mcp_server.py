@@ -9,6 +9,7 @@ import os
 from typing import Any
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import ToolAnnotations
 
@@ -26,11 +27,13 @@ def transcribe_video(url: str, lang: str = "en", offset: int = 0) -> dict[str, A
     (for example "es"). Long transcripts come in pages: when
     next_offset is not null, call again with it as offset."""
     if offset < 0:
-        raise ValueError("offset must be 0 or more")
+        raise ToolError("offset must be 0 or more")
     try:
         r = transcribe(validate_public_url(url), lang=lang)
+    except ValueError as e:
+        raise ToolError(str(e)) from e
     except TranscribeError as e:
-        raise ValueError(f"{e}: {'; '.join(e.attempts)}"[:1000]) from e
+        raise ToolError(f"{e}: {'; '.join(e.attempts)}"[:1000]) from e
     end = offset + PAGE_CHARS
     return {
         "text": r["text"][offset:end],

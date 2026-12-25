@@ -28,7 +28,8 @@ def test_pages_long_transcript(monkeypatch):
 
 
 def test_rejects_private_address():
-    assert call({"url": "http://127.0.0.1/x"}).is_error
+    r = call({"url": "http://127.0.0.1/x"})
+    assert r.is_error and "non-public" in r.content[0].text
 
 
 def test_http_mode_refuses_a_guessable_path(monkeypatch):

@@ -7,12 +7,12 @@
     "url": "https://github.com/thepono1/tapx-mcp",
     "source": "github"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/thepono1/tapx-mcp/releases/download/v0.1.1/tapx-mcp.mcpb",
-      "fileSha256": "58a3330b13cdb3d0c9a58f3c9b17421d210b67c2f4600cba21af1fbb2cb5311b",
+      "identifier": "https://github.com/thepono1/tapx-mcp/releases/download/v0.1.2/tapx-mcp.mcpb",
+      "fileSha256": "0fe16bc46402d885cc1363cebfcd94810c00f6875de933c5b1e12621c76eaad0",
       "transport": {
         "type": "stdio"
       }

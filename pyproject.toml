@@ -1,6 +1,6 @@
 [project]
 name = "tapx"
-version = "0.1.1"
+version = "0.1.2"
 description = "Turn any video URL into an accurate transcript. Captions first, speech-to-text fallback chain."
 readme = "README.md"
 license = { text = "AGPL-3.0-only" }
