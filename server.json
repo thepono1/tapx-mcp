@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.thepono1/tapx",
+  "title": "tapx video transcripts",
+  "description": "Paste a video link, get the transcript. Captions first, speech-to-text with your own key.",
+  "repository": { "url": "https://github.com/thepono1/tapx-mcp", "source": "github" },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/thepono1/tapx-mcp/releases/download/v0.1.0/tapx-mcp.mcpb",
+      "fileSha256": "caed0672009661050665e7b228eacabacef4d59338381a1dd1e817f76127c04e",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

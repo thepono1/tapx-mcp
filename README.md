@@ -1,0 +1,70 @@
+# tapx
+
+Any video URL in, an accurate transcript out. Built for agents.
+
+- **Captions first.** Most YouTube videos already have a transcript. tapx fetches it in about 1.5 seconds at no cost.
+- **Speech-to-text fallback.** No captions (TikTok, Instagram, X, Vimeo, podcasts)? tapx downloads the audio and walks a chain: Deepgram nova-3, then Groq Whisper, then OpenAI Whisper, then a local Whisper model. The first one that works wins, and every failure is reported.
+- **Names spelled right.** Proper nouns from the title and description are passed to the transcriber as hints, which reduces the usual Whisper mangling of unusual names.
+- **Cached.** Every URL form of the same YouTube video shares one cache entry, so a repeat request is instant.
+
+Works on any site yt-dlp supports.
+
+<!-- mcp-name: io.github.thepono1/tapx -->
+
+## Use it from Claude or another MCP client
+
+Needs [uv](https://docs.astral.sh/uv/).
+
+```bash
+claude mcp add tapx -- uvx --from git+https://github.com/thepono1/tapx-mcp tapx-mcp
+```
+
+Then ask: "transcribe https://youtu.be/PSdjaUhuhyo". It runs on your machine. Captioned videos need no key.
+For the rest, set a speech-to-text key from the table below.
+
+## Use it from the command line or Python
+
+```bash
+uv tool install "tapx[server] @ git+https://github.com/thepono1/tapx-mcp"   # [server,local] adds offline Whisper on CPU
+tapx "https://youtu.be/PSdjaUhuhyo"    # prints the transcript
+tapx --lang es "<url>"                 # spoken language, default en
+tapx --json --stt "<url>"              # full result, force speech-to-text
+```
+
+Speech-to-text needs [ffmpeg](https://ffmpeg.org), and YouTube audio also needs [deno](https://deno.com).
+
+```python
+from tapx import transcribe
+r = transcribe("https://youtu.be/PSdjaUhuhyo")
+print(r["method"], r["text"])
+```
+
+## Self-host (free)
+
+```bash
+cp .env.example .env    # add any STT keys you have; none are needed for captioned videos
+docker compose up -d
+curl -s localhost:3012/v1/transcribe -H 'content-type: application/json' \
+  -d '{"url":"https://youtu.be/PSdjaUhuhyo"}'
+```
+
+`GET /health` lists which backends are active.
+
+| Env | Purpose |
+|---|---|
+| `DEEPGRAM_API_KEY`, `GROQ_API_KEY`, `OPENAI_API_KEY` | Enable each speech-to-text backend |
+| `TAPX_LOCAL=0` | Disable the local Whisper fallback |
+| `TAPX_LOCAL_MODEL` | faster-whisper model name (default `large-v3-turbo`; ignored when `mlx_whisper` is installed) |
+| `TAPX_API_KEYS` | Comma-separated keys. When set, requests need `Authorization: Bearer <key>` |
+| `TAPX_PROXY` | Proxy for all YouTube traffic (YouTube rate-limits datacenter IPs) |
+| `TAPX_COOKIES_FILE` | cookies.txt for yt-dlp |
+| `TAPX_CACHE_DIR` | Cache location (default `~/.cache/tapx`) |
+
+## Privacy and terms
+
+tapx collects no usage data. When a speech-to-text key is set, the audio and name hints from the title and description go to that provider.
+You are responsible for having the right to transcribe a video and for following its site's terms.
+
+## License
+
+AGPL-3.0. You can self-host and modify it freely. If you offer a modified version as a network service, you must publish your changes.

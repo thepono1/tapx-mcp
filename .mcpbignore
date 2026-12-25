@@ -1,0 +1,14 @@
+.venv/
+.git/
+.gitnexus/
+.pytest_cache/
+**/__pycache__/
+tests/
+dist/
+.env*
+Dockerfile
+docker-compose.yml
+server.json
+*.mcpb
+uv.lock
+.github/

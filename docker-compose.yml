@@ -1,0 +1,14 @@
+services:
+  tapx:
+    build:
+      context: .
+      args:
+        EXTRAS: server   # "server,local" adds offline Whisper (bigger image)
+    ports:
+      - "127.0.0.1:3012:3012"   # localhost only; put a reverse proxy in front to expose it
+    env_file: .env
+    volumes:
+      - tapx-cache:/data
+    restart: unless-stopped
+volumes:
+  tapx-cache:
