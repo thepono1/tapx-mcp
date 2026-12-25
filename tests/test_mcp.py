@@ -1,5 +1,7 @@
 import asyncio
 
+import pytest
+
 from mcp import Client
 
 from tapx import mcp_server
@@ -27,3 +29,9 @@ def test_pages_long_transcript(monkeypatch):
 
 def test_rejects_private_address():
     assert call({"url": "http://127.0.0.1/x"}).is_error
+
+
+def test_http_mode_refuses_a_guessable_path(monkeypatch):
+    monkeypatch.setenv("TAPX_MCP_PATH", "/mcp")
+    with pytest.raises(SystemExit):
+        mcp_server.main()

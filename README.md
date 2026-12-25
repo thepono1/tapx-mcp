@@ -11,7 +11,13 @@ Works on any site yt-dlp supports.
 
 <!-- mcp-name: io.github.thepono1/tapx -->
 
-## Use it from Claude or another MCP client
+## Use it in the Claude app
+
+1. Download [tapx-mcp.mcpb](https://github.com/thepono1/tapx-mcp/releases/latest/download/tapx-mcp.mcpb).
+2. Double-click it and choose Install.
+3. Ask: "transcribe https://youtu.be/PSdjaUhuhyo".
+
+## Use it from Claude Code or another MCP client
 
 Needs [uv](https://docs.astral.sh/uv/).
 
@@ -21,6 +27,17 @@ claude mcp add tapx -- uvx --from git+https://github.com/thepono1/tapx-mcp tapx-
 
 Then ask: "transcribe https://youtu.be/PSdjaUhuhyo". It runs on your machine. Captioned videos need no key.
 For the rest, set a speech-to-text key from the table below.
+
+## Use it in ChatGPT or claude.ai
+
+These need a web address. Run tapx on a machine you control and put an HTTPS tunnel in front of it:
+
+```bash
+TAPX_MCP_PATH="/$(openssl rand -hex 24)" tapx-mcp    # serves on 127.0.0.1:3013 (TAPX_MCP_PORT to change)
+```
+
+Add `https://<your tunnel><that path>` as a custom connector with no authentication. Keep the address private:
+anyone who has it can use your server and your speech-to-text keys.
 
 ## Use it from the command line or Python
 

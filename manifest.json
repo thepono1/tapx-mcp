@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "tapx",
   "display_name": "tapx video transcripts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Paste a video link, get the transcript. Captions first, speech-to-text fallback with your own key.",
   "author": { "name": "Jordan Bee", "url": "https://github.com/thepono1" },
   "repository": { "type": "git", "url": "https://github.com/thepono1/tapx-mcp" },
