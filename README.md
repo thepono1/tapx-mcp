@@ -9,9 +9,20 @@ Any video URL in, an accurate transcript out. Built for agents.
 
 Works on any site yt-dlp supports.
 
+## Quickest: use the hosted version
+
+No install and no speech-to-text key. 10 minutes of speech and 10 videos free, no card.
+
+- **Claude:** Connectors, Add, Add custom connector, paste `https://tapx.glideops.co.uk/mcp`, then sign in. [Step by step](https://tapx.glideops.co.uk/guides/claude)
+- **ChatGPT:** Plugins, Add, Add custom MCP server, paste the same address, then sign in. [Step by step](https://tapx.glideops.co.uk/guides/chatgpt)
+- **Claude Code:** `claude mcp add --transport http tapx https://tapx.glideops.co.uk/mcp`, then run `/mcp` to sign in.
+- **Your own code:** [the API](https://tapx.glideops.co.uk/guides/api)
+
+[Prices](https://tapx.glideops.co.uk/#pricing) start at $5. It is not sold in the European Union yet. Everything below is the free version, which you run yourself.
+
 <!-- mcp-name: io.github.thepono1/tapx -->
 
-## Use it in the Claude app
+## Run it yourself in the Claude app
 
 1. Download [tapx-mcp.mcpb](https://github.com/thepono1/tapx-mcp/releases/latest/download/tapx-mcp.mcpb).
 2. Double-click it and choose Install.
@@ -28,7 +39,7 @@ claude mcp add tapx -- uvx --from git+https://github.com/thepono1/tapx-mcp tapx-
 Then ask: "transcribe https://youtu.be/PSdjaUhuhyo". It runs on your machine. Captioned videos need no key.
 For the rest, set a speech-to-text key from the table below.
 
-## Use it in ChatGPT or claude.ai
+## Run it yourself for ChatGPT or claude.ai
 
 These need a web address. Run tapx on a machine you control and put an HTTPS tunnel in front of it:
 

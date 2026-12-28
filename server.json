@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.thepono1/tapx",
   "title": "tapx video transcripts",
-  "description": "Paste a video link, get the transcript. Captions first, speech-to-text with your own key.",
+  "description": "Video links to transcripts. Captions first, then speech to text. Hosted or run it yourself.",
   "repository": {
     "url": "https://github.com/thepono1/tapx-mcp",
     "source": "github"
   },
-  "version": "0.1.2",
+  "version": "0.1.3",
   "packages": [
     {
       "registryType": "mcpb",
@@ -16,6 +16,22 @@
       "transport": {
         "type": "stdio"
       }
+    }
+  ],
+  "websiteUrl": "https://tapx.glideops.co.uk",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tapx.glideops.co.uk/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://tapx.glideops.co.uk/static/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
     }
   ]
 }
