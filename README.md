@@ -11,7 +11,7 @@ Works on any site yt-dlp supports.
 
 ## Quickest: use the hosted version
 
-No install and no speech-to-text key. 10 minutes of speech and 10 videos free, no card.
+No install and no speech-to-text key. Add a card and your first 10 videos (up to 10 minutes of speech) are free. If you ask for an 11th, the card is charged $5 once, for 50 more videos and 2 hours of speech. It never renews.
 
 - **Claude:** Connectors, Add, Add custom connector, paste `https://tapx.glideops.co.uk/mcp`, then sign in. [Step by step](https://tapx.glideops.co.uk/guides/claude)
 - **ChatGPT:** Plugins, Add, Add custom MCP server, paste the same address, then sign in. [Step by step](https://tapx.glideops.co.uk/guides/chatgpt)
